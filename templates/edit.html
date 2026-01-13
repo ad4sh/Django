@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if item %}
+<form method="POST" action="{{ url_for('edit', id=item.id) }}">
+    <label for="name">Item Name</label>
+    <input id="name" type="text" name="name" value="{{ item.name }}" required>
+    <button type="submit">Update</button>
+</form>
+
+<a href="{{ url_for('index') }}">⬅ Back</a>
+{% else %}
+<p>Item not found.</p>
+<a href="{{ url_for('index') }}">⬅ Back</a>
+{% endif %}
+
+{% endblock %}
